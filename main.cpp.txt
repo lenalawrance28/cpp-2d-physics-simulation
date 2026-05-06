@@ -1,0 +1,60 @@
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+// 2D Vector class (important for game dev)
+struct Vector2 {
+    float x, y;
+
+    Vector2(float x = 0, float y = 0) : x(x), y(y) {}
+
+    Vector2 operator+(const Vector2& other) const {
+        return Vector2(x + other.x, y + other.y);
+    }
+
+    Vector2 operator*(float scalar) const {
+        return Vector2(x * scalar, y * scalar);
+    }
+};
+
+// Basic physics object
+class Particle {
+public:
+    Vector2 position;
+    Vector2 velocity;
+    Vector2 acceleration;
+
+    Particle(Vector2 pos) : position(pos), velocity(0, 0), acceleration(0, 0) {}
+
+    void applyForce(Vector2 force) {
+        acceleration = acceleration + force;
+    }
+
+    void update(float deltaTime) {
+        velocity = velocity + acceleration * deltaTime;
+        position = position + velocity * deltaTime;
+
+        // Reset acceleration
+        acceleration = Vector2(0, 0);
+    }
+
+    void display() const {
+        std::cout << "Position: (" << position.x << ", " << position.y << ")\n";
+    }
+};
+
+int main() {
+    Particle p(Vector2(0, 10));
+
+    Vector2 gravity(0, -9.8f);
+
+    float deltaTime = 0.1f;
+
+    for (int i = 0; i < 50; i++) {
+        p.applyForce(gravity);
+        p.update(deltaTime);
+        p.display();
+    }
+
+    return 0;
+}
